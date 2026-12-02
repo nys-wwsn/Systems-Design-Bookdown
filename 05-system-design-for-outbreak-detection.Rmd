@@ -37,7 +37,7 @@ On the other hand, rural communities with a public sewer system are more likely 
 
 ## Example: Polio outbreak in NYS
 
-Polio was identified in wastewater in New York State after diagnosis of a paralytic case in 2022 ([Link-Gelles et al. 2022](https://www.cdc.gov/mmwr/volumes/71/wr/mm7133e2.htm?s_cid%3Dmm7133e2_w)). Continuous monitoring for polio in wastewater after this diagnosis identified polio positives in several community wastewater samples in the nearby region ([Ryerson et al. 2022](https://www.cdc.gov/mmwr/volumes/71/wr/mm7144e2.htm)). You can learn more about the polio outbreak in New York [here](https://www.health.ny.gov/diseases/communicable/polio/wastewater.htm). 
+Polio was identified in wastewater in New York State after diagnosis of a paralytic case in 2022 ([Link-Gelles et al. 2022](https://www.cdc.gov/mmwr/volumes/71/wr/mm7133e2.htm?s_cid%3Dmm7133e2_w)). Continuous monitoring for polio in wastewater after this diagnosis identified polio positives in several community wastewater samples in the nearby region ([Ryerson et al. 2022](https://www.cdc.gov/mmwr/volumes/71/wr/mm7144e2.htm)). You can learn more about the polio outbreak in New York [here](https://www.health.ny.gov/diseases/communicable/polio/). 
 
 ```{r fig52, fig.cap="Polio positive detection rates for NYS during the 2022 polio outbreak (Larsen et al. 2024)", fig.pos='H', fig.align='center',echo = FALSE}
 knitr::include_graphics("Images/Figure 2.png")

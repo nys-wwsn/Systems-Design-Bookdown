@@ -1,0 +1,263 @@
+# Exercise: Detection rates for wastewater surveillance
+
+```{r setup, include=FALSE} 
+knitr::opts_chunk$set(warning = FALSE, message = FALSE) 
+```
+## Introduction
+
+
+Calculating detection rates for wastewater surveillance is an important metric. Detection rate is equal to the number of positive samples collected during a set time period divided by the total number of samples collected.
+
+We are going to explore calculating detection rates with SARS-CoV-2 wastewater detection data, compute basic summary information, and compare detection rates to populations in the sampled communities.
+
+For this activity, you will need the following:
+
+1. New York State SARS-CoV-2 wastewater surveillance data. The data are available online [here](https://health.data.ny.gov/Health/New-York-State-Statewide-COVID-19-Wastewater-Surve/hdxs-icuh/about_data) with a downloaded version in the GitHub data folder for this bookdown ([data folder](https://github.com/nys-wwsn/Systems-Design-Bookdown/tree/main/data)). The file name is `New_York_State_Statewide_COVID-19_Wastewater_Surveillance_Data_20261130.csv`
+
+2. R installed on your device
+
+3. The following R packages: dplyr, ggplot2, janitor, lubridate, ggpubr, MetBrewer
+
+## Load R packages
+
+```{r}
+library(dplyr)
+library(ggplot2)
+library(janitor)
+library(lubridate)
+library(ggpubr)
+library(MetBrewer)
+```
+
+## Load and clean the wastewater data
+
+The wastewater data is organized per sample collected. Here is a list of variable names and their definitions:
+
+| Variable name | Definition |
+| --------------|------------|
+| `pcr_target_avg_conc` | Concentration of the PCR target (SARS-CoV-2 in this dataset) |
+| `sample_collect_date` | The date the sample was collected |
+| `epaid` | The identifier for the wastewater treatment plant and this corresponds to their permit number |
+| `county` | The county the sample was collected from in NYS |
+| `wwtp_name` | The name of the wastewater treatment plant (WWTP) |
+| `population_served` | The population served by the WWTP |
+| `lab_id` | The name of the lab that processed the samples | 
+
+```{r}
+
+# Data
+ww <- read.csv("data/New_York_State_Statewide_COVID-19_Wastewater_Surveillance_Data_20261130.csv") %>%
+  clean_names()
+
+# make pcr target detection numeric and remove commas
+ww$concentration <-  as.numeric(gsub(",", "", as.character(ww$pcr_target_avg_conc)))
+
+# date
+ww$date <- mdy(ww$sample_collect_date)
+
+# add a variable for week using sunday as the week beginning
+ww$week <- floor_date(ww$date, unit = "weeks", week_start = 7)
+
+```
+
+## Calculating detection rate
+
+To compute detection rate, we need the number of positive samples collected in a certain time. Let's start by computing detection rate per week per sampling site for the 2023-2024 respiratory season (October 1st to May 31st in New York).
+
+```{r}
+
+# If the concentration is above 0, the sample is a detection
+ww$detected <- ifelse(ww$concentration > 0, "Detected", "Not detected")
+
+# Let's compute detection rate per week, then average for one respiratory season
+
+# 2023-2024 season, weekly values for each sampling site
+# Note we are grouping by site id, site name, week, population, and lab identifier
+ww_23_24 <- ww %>%
+  filter(date >= as.Date("2023-10-01") & date <= as.Date("2024-05-31")) %>%
+  group_by(epaid, wwtp_name, week, population_served, lab_id) %>%
+  summarize(
+    number_samples    = sum(!is.na(detected)),
+    number_detections = sum(detected == "Detected")
+  ) %>%
+  ungroup()
+
+# compute detection rate
+ww_23_24$detection_rate <- ww_23_24$number_detections / ww_23_24$number_samples
+
+# Distribution of detection rates across unique site-week combinations
+ggplot(data = ww_23_24,
+       aes(x = detection_rate * 100)) +
+  geom_histogram(binwidth = 10, boundary = 0, fill = "steelblue", color = "white") +
+  theme_minimal() +
+  labs(x = "Detection rate (%)",
+       y = "Number of site-weeks",
+       title = "Distribution of weekly detection rates of SARS-CoV-2\nacross site-week combinations")
+```
+
+The histogram shows the distribution of detection rates across unique site-week combinations.
+
+## Compute average weekly detection rate per site
+
+```{r}
+
+# average per site
+ww_23_24_avg <- ww_23_24 %>%
+  group_by(epaid, wwtp_name, population_served, lab_id) %>%
+  summarize(
+    avg_detection_rate = mean(detection_rate, na.rm = TRUE)
+  ) %>%
+  ungroup()
+
+# Distribution of average weekly detection rates across unique sites
+ggplot(data = ww_23_24_avg,
+       aes(x = avg_detection_rate * 100)) +
+  geom_histogram(binwidth = 10, boundary = 0, fill = "steelblue", color = "white") +
+  theme_minimal() +
+  labs(x = "Average weekly detection rate (%)",
+       y = "Number of sites",
+       title = "Distribution of average weekly detection rates of SARS-CoV-2\nacross sampling sites")
+
+```
+
+The histogram shows the distribution of average weekly detection rates across unique sites.
+
+## Plot the relationship between detection rate and site population
+
+```{r}
+
+# The populations are a skewed distribution, so log transform
+# Also, multiply avg_detection_rate by 100 to make it a percentage
+ggplot(data = ww_23_24_avg,
+       aes(x = log(population_served),
+           y = avg_detection_rate * 100))+
+  geom_point()+
+  geom_smooth(method = "lm") +
+  stat_cor(method = "spearman")+
+  theme_minimal()+
+  labs(x = "log(population)",
+       y = "Detection rate (%)",
+       title = "Average weekly detection rate of SARS-CoV-2 across sampling sites")
+
+```
+
+Population is generally positively correlated with detection rate of SARS-CoV-2 across sites and weeks. The relationship is weak with a Spearman correlation less than 0.5.
+
+Note we are using Spearman rank correlations because of the skewed nature of the data. The linear fit line in the plots is also for demonstration purposes and does not imply a linear relationship between the two. 
+
+Are there any differences by processing lab?
+
+```{r}
+ggplot(data = ww_23_24_avg,
+       aes(x = log(population_served),
+           y = avg_detection_rate * 100))+
+  geom_point()+
+  geom_smooth(method = "lm") +
+  stat_cor(method = "spearman")+
+  theme_minimal()+
+  labs(x = "log(population)",
+       y = "Detection rate (%)",
+       title = "Average weekly detection rate of SARS-CoV-2 across sampling sites and labs")+
+  facet_wrap(~lab_id, scales = "free")
+
+```
+
+## Detection rates by county versus site
+
+We are now going to compute the detection rate for one county each month and plot their data over time. Use the same season as before.
+
+```{r}
+
+# Add month
+ww$month <- floor_date(ww$date, unit = "month")
+
+# Note we are grouping by county and month
+onondaga_23_24 <- ww %>%
+  filter(date >= as.Date("2023-10-01") & date <= as.Date("2024-05-31")) %>%
+  filter(county == "Onondaga") %>%
+  group_by(county, month) %>%
+  summarize(
+    number_samples    = sum(!is.na(detected)),
+    number_detections = sum(detected == "Detected")
+  ) %>%
+  ungroup()
+
+# compute detection rate
+onondaga_23_24$detection_rate <- onondaga_23_24$number_detections / onondaga_23_24$number_samples
+
+# plot the detection rate over time
+ggplot(data = onondaga_23_24,
+       aes(x = month,
+           y = detection_rate * 100))+
+  geom_point()+
+  geom_line() +
+  theme_minimal()+
+  labs(x = "Month",
+       y = "Detection rate (%)",
+       title = "Monthly detection rate of SARS-CoV-2 across all sampling sites in\nOnondaga County")
+```
+
+Looking at the trend, we see that across all the sites in the county, the detection rate was highest in early October with a decline then a peak in December, with a steady decline after the new year through the spring months.
+
+## Compute site-level trends
+
+```{r}
+# Note we are grouping by county and month
+onondaga_site_23_24 <- ww %>%
+  filter(date >= as.Date("2023-10-01") & date <= as.Date("2024-05-31")) %>%
+  filter(county == "Onondaga") %>%
+  group_by(county, month, wwtp_name, epaid) %>%
+  summarize(
+    number_samples    = sum(!is.na(detected)),
+    number_detections = sum(detected == "Detected")
+  ) %>%
+  ungroup()
+
+# compute detection rate
+onondaga_site_23_24$detection_rate <- onondaga_site_23_24$number_detections / onondaga_site_23_24$number_samples
+
+# plot the detection rate over time
+ggplot(data = onondaga_site_23_24,
+       aes(x = month,
+           y = detection_rate * 100,
+           color = wwtp_name))+
+  geom_point(size = 2)+
+  geom_line(linewidth = 1) +
+  theme_minimal()+
+  labs(x = "Month",
+       y = "Detection rate (%)",
+       title = "Monthly detection rate of SARS-CoV-2 across all sampling sites\nin Onondaga County")+
+  theme(legend.position = "bottom")+
+  scale_color_manual(
+    values = MetBrewer::met.brewer("Hiroshige",
+                                   n = n_distinct(onondaga_site_23_24$wwtp_name),
+                                   type = "continuous"),
+    name = "")
+```
+
+## Practice questions
+
+### Part 1: Explore annual versus monthly detection rates
+
+Compute the annual detection rate per site for the 2023-2024 respiratory season and the monthly detection rate per site. 
+
+How do these detection rates compare? 
+
+Does detection rate for SARS-CoV-2 change between months across sites?
+
+Is the same relationship observed for detection rates and populations?
+
+### Part 2: Compare two respiratory seasons
+
+Compute the monthly detection rate for Albany County, NY for the 2023-2024 and 2024 to 2025 respiratory seasons. Plot them on the same graph with one line and a different color for each. 
+
+How do the two seasons compare regarding detection rate?
+
+Are there any similar patterns between the two seasons?
+
+Compare the sampling sites within Albany County, NY for the same two seasons. 
+
+Are there any sites that have higher or lower detection rates? 
+
+What is the variation between sites and within a single sampling site?
+
