@@ -23,7 +23,7 @@
 <meta name="author" content="Dustin T. Hill, Shaz Damani, David A. Larsen, and contributions from the New York State Wastewater Surveillance Program" />
 
 
-<meta name="date" content="2026-12-02" />
+<meta name="date" content="2026-12-03" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -219,8 +219,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="7.8" data-path="exercise-detection-rates-for-wastewater-surveillance.html"><a href="exercise-detection-rates-for-wastewater-surveillance.html#compute-site-level-trends"><i class="fa fa-check"></i><b>7.8</b> Compute site-level trends</a></li>
 <li class="chapter" data-level="7.9" data-path="exercise-detection-rates-for-wastewater-surveillance.html"><a href="exercise-detection-rates-for-wastewater-surveillance.html#practice-questions"><i class="fa fa-check"></i><b>7.9</b> Practice questions</a>
 <ul>
-<li class="chapter" data-level="7.9.1" data-path="exercise-detection-rates-for-wastewater-surveillance.html"><a href="exercise-detection-rates-for-wastewater-surveillance.html#part-1-explore-annual-versus-monthly-detection-rates"><i class="fa fa-check"></i><b>7.9.1</b> Part 1: Explore annual versus monthly detection rates</a></li>
-<li class="chapter" data-level="7.9.2" data-path="exercise-detection-rates-for-wastewater-surveillance.html"><a href="exercise-detection-rates-for-wastewater-surveillance.html#part-2-compare-two-respiratory-seasons"><i class="fa fa-check"></i><b>7.9.2</b> Part 2: Compare two respiratory seasons</a></li>
+<li class="chapter" data-level="7.9.1" data-path="exercise-detection-rates-for-wastewater-surveillance.html"><a href="exercise-detection-rates-for-wastewater-surveillance.html#part-1-compare-two-respiratory-seasons"><i class="fa fa-check"></i><b>7.9.1</b> Part 1: Compare two respiratory seasons</a></li>
+<li class="chapter" data-level="7.9.2" data-path="exercise-detection-rates-for-wastewater-surveillance.html"><a href="exercise-detection-rates-for-wastewater-surveillance.html#part-2-compare-variance-in-detection-rate"><i class="fa fa-check"></i><b>7.9.2</b> Part 2: Compare variance in detection rate</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="8" data-path="resources-and-links.html"><a href="resources-and-links.html"><i class="fa fa-check"></i><b>8</b> Resources and links</a>
@@ -326,7 +326,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb55-8"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb55-8" tabindex="-1"></a><span class="co"># date</span></span>
 <span id="cb55-9"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb55-9" tabindex="-1"></a>ww<span class="sc">$</span>date <span class="ot">&lt;-</span> <span class="fu">mdy</span>(ww<span class="sc">$</span>sample_collect_date)</span>
 <span id="cb55-10"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb55-10" tabindex="-1"></a></span>
-<span id="cb55-11"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb55-11" tabindex="-1"></a><span class="co"># add a variable for week using sunday as the week beginning</span></span>
+<span id="cb55-11"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb55-11" tabindex="-1"></a><span class="co"># add a variable for week using Sunday as the week beginning</span></span>
 <span id="cb55-12"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb55-12" tabindex="-1"></a>ww<span class="sc">$</span>week <span class="ot">&lt;-</span> <span class="fu">floor_date</span>(ww<span class="sc">$</span>date, <span class="at">unit =</span> <span class="st">&quot;weeks&quot;</span>, <span class="at">week_start =</span> <span class="dv">7</span>)</span></code></pre></div>
 </div>
 <div id="calculating-detection-rate" class="section level2 hasAnchor" number="7.4">
@@ -359,7 +359,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb56-25"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb56-25" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Detection rate (%)&quot;</span>,</span>
 <span id="cb56-26"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb56-26" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Number of site-weeks&quot;</span>,</span>
 <span id="cb56-27"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb56-27" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">&quot;Distribution of weekly detection rates of SARS-CoV-2</span><span class="sc">\n</span><span class="st">across site-week combinations&quot;</span>)</span></code></pre></div>
-<p><img src="_main_files/figure-html/unnamed-chunk-6-1.png" alt="" width="672" /></p>
+<p><img src="_main_files/figure-html/unnamed-chunk-71-1.png" alt="" width="672" /></p>
 <p>The histogram shows the distribution of detection rates across unique site-week combinations.</p>
 </div>
 <div id="compute-average-weekly-detection-rate-per-site" class="section level2 hasAnchor" number="7.5">
@@ -380,7 +380,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb57-14"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb57-14" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Average weekly detection rate (%)&quot;</span>,</span>
 <span id="cb57-15"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb57-15" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Number of sites&quot;</span>,</span>
 <span id="cb57-16"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb57-16" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">&quot;Distribution of average weekly detection rates of SARS-CoV-2</span><span class="sc">\n</span><span class="st">across sampling sites&quot;</span>)</span></code></pre></div>
-<p><img src="_main_files/figure-html/unnamed-chunk-7-1.png" alt="" width="672" /></p>
+<p><img src="_main_files/figure-html/unnamed-chunk-72-1.png" alt="" width="672" /></p>
 <p>The histogram shows the distribution of average weekly detection rates across unique sites.</p>
 </div>
 <div id="plot-the-relationship-between-detection-rate-and-site-population" class="section level2 hasAnchor" number="7.6">
@@ -394,10 +394,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb58-7"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb58-7" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>) <span class="sc">+</span></span>
 <span id="cb58-8"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb58-8" tabindex="-1"></a>  <span class="fu">stat_cor</span>(<span class="at">method =</span> <span class="st">&quot;spearman&quot;</span>)<span class="sc">+</span></span>
 <span id="cb58-9"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb58-9" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()<span class="sc">+</span></span>
-<span id="cb58-10"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb58-10" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;log(population)&quot;</span>,</span>
+<span id="cb58-10"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb58-10" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;log(population served)&quot;</span>,</span>
 <span id="cb58-11"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb58-11" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Detection rate (%)&quot;</span>,</span>
 <span id="cb58-12"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb58-12" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">&quot;Average weekly detection rate of SARS-CoV-2 across sampling sites&quot;</span>)</span></code></pre></div>
-<p><img src="_main_files/figure-html/unnamed-chunk-8-1.png" alt="" width="672" /></p>
+<p><img src="_main_files/figure-html/unnamed-chunk-73-1.png" alt="" width="672" /></p>
 <p>Population is generally positively correlated with detection rate of SARS-CoV-2 across sites and weeks. The relationship is weak with a Spearman correlation less than 0.5.</p>
 <p>Note we are using Spearman rank correlations because of the skewed nature of the data. The linear fit line in the plots is also for demonstration purposes and does not imply a linear relationship between the two.</p>
 <p>Are there any differences by processing lab?</p>
@@ -408,11 +408,11 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb59-5"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb59-5" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>) <span class="sc">+</span></span>
 <span id="cb59-6"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb59-6" tabindex="-1"></a>  <span class="fu">stat_cor</span>(<span class="at">method =</span> <span class="st">&quot;spearman&quot;</span>)<span class="sc">+</span></span>
 <span id="cb59-7"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb59-7" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()<span class="sc">+</span></span>
-<span id="cb59-8"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb59-8" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;log(population)&quot;</span>,</span>
+<span id="cb59-8"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb59-8" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;log(population served)&quot;</span>,</span>
 <span id="cb59-9"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb59-9" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Detection rate (%)&quot;</span>,</span>
 <span id="cb59-10"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb59-10" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">&quot;Average weekly detection rate of SARS-CoV-2 across sampling sites and labs&quot;</span>)<span class="sc">+</span></span>
 <span id="cb59-11"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb59-11" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>lab_id, <span class="at">scales =</span> <span class="st">&quot;free&quot;</span>)</span></code></pre></div>
-<p><img src="_main_files/figure-html/unnamed-chunk-9-1.png" alt="" width="672" /></p>
+<p><img src="_main_files/figure-html/unnamed-chunk-74-1.png" alt="" width="672" /></p>
 </div>
 <div id="detection-rates-by-county-versus-site" class="section level2 hasAnchor" number="7.7">
 <h2><span class="header-section-number">7.7</span> Detection rates by county versus site<a href="exercise-detection-rates-for-wastewater-surveillance.html#detection-rates-by-county-versus-site" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -444,7 +444,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb60-25"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb60-25" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Month&quot;</span>,</span>
 <span id="cb60-26"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb60-26" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Detection rate (%)&quot;</span>,</span>
 <span id="cb60-27"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb60-27" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">&quot;Monthly detection rate of SARS-CoV-2 across all sampling sites in</span><span class="sc">\n</span><span class="st">Onondaga County&quot;</span>)</span></code></pre></div>
-<p><img src="_main_files/figure-html/unnamed-chunk-10-1.png" alt="" width="672" /></p>
+<p><img src="_main_files/figure-html/unnamed-chunk-75-1.png" alt="" width="672" /></p>
 <p>Looking at the trend, we see that across all the sites in the county, the detection rate was highest in early October with a decline then a peak in December, with a steady decline after the new year through the spring months.</p>
 </div>
 <div id="compute-site-level-trends" class="section level2 hasAnchor" number="7.8">
@@ -480,29 +480,136 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb61-29"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb61-29" tabindex="-1"></a>                                   <span class="at">n =</span> <span class="fu">n_distinct</span>(onondaga_site_23_24<span class="sc">$</span>wwtp_name),</span>
 <span id="cb61-30"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb61-30" tabindex="-1"></a>                                   <span class="at">type =</span> <span class="st">&quot;continuous&quot;</span>),</span>
 <span id="cb61-31"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb61-31" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">&quot;&quot;</span>)</span></code></pre></div>
-<p><img src="_main_files/figure-html/unnamed-chunk-11-1.png" alt="" width="672" /></p>
+<p><img src="_main_files/figure-html/unnamed-chunk-76-1.png" alt="" width="672" /></p>
 </div>
 <div id="practice-questions" class="section level2 hasAnchor" number="7.9">
 <h2><span class="header-section-number">7.9</span> Practice questions<a href="exercise-detection-rates-for-wastewater-surveillance.html#practice-questions" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<div id="part-1-explore-annual-versus-monthly-detection-rates" class="section level3 hasAnchor" number="7.9.1">
-<h3><span class="header-section-number">7.9.1</span> Part 1: Explore annual versus monthly detection rates<a href="exercise-detection-rates-for-wastewater-surveillance.html#part-1-explore-annual-versus-monthly-detection-rates" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Compute the annual detection rate per site for the 2023-2024 respiratory season and the monthly detection rate per site.</p>
-<p>How do these detection rates compare?</p>
-<p>Does detection rate for SARS-CoV-2 change between months across sites?</p>
-<p>Is the same relationship observed for detection rates and populations?</p>
+<div id="part-1-compare-two-respiratory-seasons" class="section level3 hasAnchor" number="7.9.1">
+<h3><span class="header-section-number">7.9.1</span> Part 1: Compare two respiratory seasons<a href="exercise-detection-rates-for-wastewater-surveillance.html#part-1-compare-two-respiratory-seasons" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Compute the monthly detection rate for Erie County, NY for the 2023-2024 and 2024-2025 respiratory seasons. Plot them on the same graph with one line for each season and a different color for each season.</p>
+<ol style="list-style-type: decimal">
+<li><p>How do the two seasons compare regarding detection rate? Are there any similar patterns between the two seasons?</p></li>
+<li><p>Which month(s) had the highest detection rate?</p></li>
+<li><p>Which month(s) had the lowest detection rate?</p></li>
+</ol>
+<div class="toggle">
+<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-1" tabindex="-1"></a><span class="co"># Part 1 answer</span></span>
+<span id="cb62-2"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-2" tabindex="-1"></a></span>
+<span id="cb62-3"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-3" tabindex="-1"></a><span class="co"># Monthly detection rate 2023-2024</span></span>
+<span id="cb62-4"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-4" tabindex="-1"></a>erie_23_24 <span class="ot">&lt;-</span> ww <span class="sc">%&gt;%</span></span>
+<span id="cb62-5"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-5" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">&gt;=</span> <span class="fu">as.Date</span>(<span class="st">&quot;2023-10-01&quot;</span>) <span class="sc">&amp;</span> date <span class="sc">&lt;=</span> <span class="fu">as.Date</span>(<span class="st">&quot;2024-05-31&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb62-6"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-6" tabindex="-1"></a>  <span class="fu">filter</span>(county <span class="sc">==</span> <span class="st">&quot;Erie&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb62-7"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-7" tabindex="-1"></a>  <span class="fu">group_by</span>(county, <span class="at">month =</span> <span class="fu">floor_date</span>(date, <span class="at">unit =</span> <span class="st">&quot;month&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb62-8"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-8" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb62-9"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-9" tabindex="-1"></a>    <span class="at">number_samples    =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(detected)),</span>
+<span id="cb62-10"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-10" tabindex="-1"></a>    <span class="at">number_detections =</span> <span class="fu">sum</span>(detected <span class="sc">==</span> <span class="st">&quot;Detected&quot;</span>)</span>
+<span id="cb62-11"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-11" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb62-12"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-12" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb62-13"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-13" tabindex="-1"></a></span>
+<span id="cb62-14"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-14" tabindex="-1"></a><span class="co"># calculate monthly detection rate</span></span>
+<span id="cb62-15"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-15" tabindex="-1"></a>erie_23_24<span class="sc">$</span>detection_rate <span class="ot">&lt;-</span> </span>
+<span id="cb62-16"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-16" tabindex="-1"></a>  erie_23_24<span class="sc">$</span>number_detections <span class="sc">/</span> erie_23_24<span class="sc">$</span>number_samples</span>
+<span id="cb62-17"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-17" tabindex="-1"></a></span>
+<span id="cb62-18"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-18" tabindex="-1"></a><span class="co"># Monthly detection rate 2024-2025</span></span>
+<span id="cb62-19"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-19" tabindex="-1"></a>erie_24_25 <span class="ot">&lt;-</span> ww <span class="sc">%&gt;%</span></span>
+<span id="cb62-20"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-20" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">&gt;=</span> <span class="fu">as.Date</span>(<span class="st">&quot;2024-10-01&quot;</span>) <span class="sc">&amp;</span> date <span class="sc">&lt;=</span> <span class="fu">as.Date</span>(<span class="st">&quot;2025-05-31&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb62-21"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-21" tabindex="-1"></a>  <span class="fu">filter</span>(county <span class="sc">==</span> <span class="st">&quot;Erie&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb62-22"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-22" tabindex="-1"></a>  <span class="fu">group_by</span>(county, <span class="at">month =</span> <span class="fu">floor_date</span>(date, <span class="at">unit =</span> <span class="st">&quot;month&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb62-23"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-23" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb62-24"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-24" tabindex="-1"></a>    <span class="at">number_samples    =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(detected)),</span>
+<span id="cb62-25"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-25" tabindex="-1"></a>    <span class="at">number_detections =</span> <span class="fu">sum</span>(detected <span class="sc">==</span> <span class="st">&quot;Detected&quot;</span>)</span>
+<span id="cb62-26"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-26" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb62-27"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-27" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb62-28"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-28" tabindex="-1"></a></span>
+<span id="cb62-29"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-29" tabindex="-1"></a><span class="co"># calculate monthly detection rate</span></span>
+<span id="cb62-30"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-30" tabindex="-1"></a>erie_24_25<span class="sc">$</span>detection_rate <span class="ot">&lt;-</span> </span>
+<span id="cb62-31"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-31" tabindex="-1"></a>  erie_24_25<span class="sc">$</span>number_detections <span class="sc">/</span> erie_24_25<span class="sc">$</span>number_samples</span>
+<span id="cb62-32"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-32" tabindex="-1"></a></span>
+<span id="cb62-33"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-33" tabindex="-1"></a><span class="co"># combine into one dataframe with season as a grouping variable</span></span>
+<span id="cb62-34"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-34" tabindex="-1"></a>erie_month_data <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(erie_23_24, erie_24_25) <span class="sc">%&gt;%</span></span>
+<span id="cb62-35"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-35" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">season =</span> <span class="fu">ifelse</span>(</span>
+<span id="cb62-36"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-36" tabindex="-1"></a>    month <span class="sc">&gt;=</span> <span class="fu">as.Date</span>(<span class="st">&quot;2023-10-01&quot;</span>) <span class="sc">&amp;</span> month <span class="sc">&lt;=</span> <span class="fu">as.Date</span>(<span class="st">&quot;2024-05-31&quot;</span>),</span>
+<span id="cb62-37"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-37" tabindex="-1"></a>    <span class="st">&quot;2023-2024&quot;</span>,</span>
+<span id="cb62-38"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-38" tabindex="-1"></a>    <span class="st">&quot;2024-2025&quot;</span></span>
+<span id="cb62-39"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-39" tabindex="-1"></a>  ),</span>
+<span id="cb62-40"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-40" tabindex="-1"></a>  <span class="co"># Add month name</span></span>
+<span id="cb62-41"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-41" tabindex="-1"></a>  <span class="co"># month name, ordered Oct -&gt; May so the x axis follows the season</span></span>
+<span id="cb62-42"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-42" tabindex="-1"></a>    <span class="at">month_name =</span> <span class="fu">factor</span>(</span>
+<span id="cb62-43"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-43" tabindex="-1"></a>      <span class="fu">format</span>(month, <span class="st">&quot;%b&quot;</span>),</span>
+<span id="cb62-44"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-44" tabindex="-1"></a>      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;Oct&quot;</span>, <span class="st">&quot;Nov&quot;</span>, <span class="st">&quot;Dec&quot;</span>, <span class="st">&quot;Jan&quot;</span>, <span class="st">&quot;Feb&quot;</span>, <span class="st">&quot;Mar&quot;</span>, <span class="st">&quot;Apr&quot;</span>, <span class="st">&quot;May&quot;</span>)</span>
+<span id="cb62-45"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-45" tabindex="-1"></a>    )</span>
+<span id="cb62-46"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-46" tabindex="-1"></a>  )</span>
+<span id="cb62-47"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-47" tabindex="-1"></a></span>
+<span id="cb62-48"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-48" tabindex="-1"></a><span class="co"># one plot for both of the seasons</span></span>
+<span id="cb62-49"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-49" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> erie_month_data,</span>
+<span id="cb62-50"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-50" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> month_name,</span>
+<span id="cb62-51"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-51" tabindex="-1"></a>           <span class="at">y =</span> detection_rate <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb62-52"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-52" tabindex="-1"></a>           <span class="at">color =</span> season,</span>
+<span id="cb62-53"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-53" tabindex="-1"></a>           <span class="at">group =</span> season))<span class="sc">+</span></span>
+<span id="cb62-54"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-54" tabindex="-1"></a>  <span class="fu">geom_point</span>()<span class="sc">+</span></span>
+<span id="cb62-55"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-55" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb62-56"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-56" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()<span class="sc">+</span></span>
+<span id="cb62-57"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-57" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Month&quot;</span>,</span>
+<span id="cb62-58"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-58" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Detection rate (%)&quot;</span>,</span>
+<span id="cb62-59"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-59" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">&quot;Monthly detection rate of SARS-CoV-2 across all sampling sites in</span><span class="sc">\n</span><span class="st">Erie County&quot;</span>,</span>
+<span id="cb62-60"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb62-60" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">&quot;Season&quot;</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-77-1.png" alt="" width="672" /></p>
+<ol style="list-style-type: decimal">
+<li>The 2023-2024 season had higher detection rates than 2024-2025. November 2023 to February 2024 having 100% detection rate each month.</li>
+</ol>
+<p>There was a decline in March 2024. 2024-2025 season had lower detection rates, and more variation. While there was a substantial decline in March 2025, similar to March 2024, the detection rate increased from March 2025 to May 2025</p>
+<ol start="2" style="list-style-type: decimal">
+<li><p>The highest detection rates in 2023-2024 were between November and February. The highest detection rate for2024-2025 was January</p></li>
+<li><p>The lowest detection rate in 2023-2024 was in May. The lowest detection rate in 2024-2025 was in March</p></li>
+</ol>
 </div>
-<div id="part-2-compare-two-respiratory-seasons" class="section level3 hasAnchor" number="7.9.2">
-<h3><span class="header-section-number">7.9.2</span> Part 2: Compare two respiratory seasons<a href="exercise-detection-rates-for-wastewater-surveillance.html#part-2-compare-two-respiratory-seasons" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Compute the monthly detection rate for Albany County, NY for the 2023-2024 and 2024 to 2025 respiratory seasons. Plot them on the same graph with one line and a different color for each.</p>
-<p>How do the two seasons compare regarding detection rate?</p>
-<p>Are there any similar patterns between the two seasons?</p>
-<p>Compare the sampling sites within Albany County, NY for the same two seasons.</p>
-<p>Are there any sites that have higher or lower detection rates?</p>
-<p>What is the variation between sites and within a single sampling site?</p>
+</div>
+<div id="part-2-compare-variance-in-detection-rate" class="section level3 hasAnchor" number="7.9.2">
+<h3><span class="header-section-number">7.9.2</span> Part 2: Compare variance in detection rate<a href="exercise-detection-rates-for-wastewater-surveillance.html#part-2-compare-variance-in-detection-rate" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>For all sites, estimate the weekly detection rate per sampling site for 2024-2025. Then compute the variance of the detection rate. Make a scatterplot of population served per site v. variance and calculate the Spearman correlation coefficient. Is there any relationship between the two variables?</p>
+<div class="toggle">
+<div class="sourceCode" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-1" tabindex="-1"></a><span class="co"># 2024-2025 season, weekly values for each sampling site</span></span>
+<span id="cb63-2"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-2" tabindex="-1"></a><span class="co"># Note we are grouping by site id, site name, week, population, and lab identifier</span></span>
+<span id="cb63-3"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-3" tabindex="-1"></a>ww_24_25 <span class="ot">&lt;-</span> ww <span class="sc">%&gt;%</span></span>
+<span id="cb63-4"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-4" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">&gt;=</span> <span class="fu">as.Date</span>(<span class="st">&quot;2024-10-01&quot;</span>) <span class="sc">&amp;</span> date <span class="sc">&lt;=</span> <span class="fu">as.Date</span>(<span class="st">&quot;2025-05-31&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb63-5"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-5" tabindex="-1"></a>  <span class="fu">group_by</span>(epaid, wwtp_name, week, population_served, lab_id) <span class="sc">%&gt;%</span></span>
+<span id="cb63-6"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-6" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb63-7"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-7" tabindex="-1"></a>    <span class="at">number_samples    =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(detected)),</span>
+<span id="cb63-8"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-8" tabindex="-1"></a>    <span class="at">number_detections =</span> <span class="fu">sum</span>(detected <span class="sc">==</span> <span class="st">&quot;Detected&quot;</span>)</span>
+<span id="cb63-9"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-9" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb63-10"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-10" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb63-11"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-11" tabindex="-1"></a></span>
+<span id="cb63-12"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-12" tabindex="-1"></a><span class="co"># compute detection rate</span></span>
+<span id="cb63-13"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-13" tabindex="-1"></a>ww_24_25<span class="sc">$</span>detection_rate <span class="ot">&lt;-</span> ww_24_25<span class="sc">$</span>number_detections <span class="sc">/</span> ww_24_25<span class="sc">$</span>number_samples</span>
+<span id="cb63-14"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-14" tabindex="-1"></a></span>
+<span id="cb63-15"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-15" tabindex="-1"></a><span class="co"># Variance per site</span></span>
+<span id="cb63-16"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-16" tabindex="-1"></a>ww_24_25_variance <span class="ot">&lt;-</span> ww_24_25 <span class="sc">%&gt;%</span></span>
+<span id="cb63-17"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-17" tabindex="-1"></a>  <span class="fu">group_by</span>(epaid, wwtp_name, population_served, lab_id) <span class="sc">%&gt;%</span></span>
+<span id="cb63-18"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-18" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb63-19"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-19" tabindex="-1"></a>    <span class="at">variance_detection_rate =</span> <span class="fu">var</span>(detection_rate, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb63-20"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-20" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb63-21"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-21" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb63-22"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-22" tabindex="-1"></a></span>
+<span id="cb63-23"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-23" tabindex="-1"></a><span class="co"># The populations are a skewed distribution, so log transform</span></span>
+<span id="cb63-24"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-24" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> ww_24_25_variance,</span>
+<span id="cb63-25"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-25" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">log</span>(population_served),</span>
+<span id="cb63-26"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-26" tabindex="-1"></a>           <span class="at">y =</span> variance_detection_rate))<span class="sc">+</span></span>
+<span id="cb63-27"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-27" tabindex="-1"></a>  <span class="fu">geom_point</span>()<span class="sc">+</span></span>
+<span id="cb63-28"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-28" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>) <span class="sc">+</span></span>
+<span id="cb63-29"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-29" tabindex="-1"></a>  <span class="fu">stat_cor</span>(<span class="at">method =</span> <span class="st">&quot;spearman&quot;</span>)<span class="sc">+</span></span>
+<span id="cb63-30"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-30" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()<span class="sc">+</span></span>
+<span id="cb63-31"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-31" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;log(population served)&quot;</span>,</span>
+<span id="cb63-32"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-32" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Variance&quot;</span>,</span>
+<span id="cb63-33"><a href="exercise-detection-rates-for-wastewater-surveillance.html#cb63-33" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">&quot;Variance across weekly detection rate of SARS-CoV-2</span><span class="sc">\n</span><span class="st">sampling sites&quot;</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/unnamed-chunk-78-1.png" alt="" width="672" /></p>
+<p>Part 2 answer
+Larger sampling sites have generally lower variance in their detection rate. The relationship is statistically significant with a Spearman Rho of -0.17 and p value of 0.024.</p>
+</div>
 
 </div>
 </div>
 </div>
+<script src="toggle.js"></script>
             </section>
 
           </div>

@@ -23,7 +23,7 @@
 <meta name="author" content="Dustin T. Hill, Shaz Damani, David A. Larsen, and contributions from the New York State Wastewater Surveillance Program" />
 
 
-<meta name="date" content="2026-12-02" />
+<meta name="date" content="2026-12-03" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -219,8 +219,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="7.8" data-path="exercise-detection-rates-for-wastewater-surveillance.html"><a href="exercise-detection-rates-for-wastewater-surveillance.html#compute-site-level-trends"><i class="fa fa-check"></i><b>7.8</b> Compute site-level trends</a></li>
 <li class="chapter" data-level="7.9" data-path="exercise-detection-rates-for-wastewater-surveillance.html"><a href="exercise-detection-rates-for-wastewater-surveillance.html#practice-questions"><i class="fa fa-check"></i><b>7.9</b> Practice questions</a>
 <ul>
-<li class="chapter" data-level="7.9.1" data-path="exercise-detection-rates-for-wastewater-surveillance.html"><a href="exercise-detection-rates-for-wastewater-surveillance.html#part-1-explore-annual-versus-monthly-detection-rates"><i class="fa fa-check"></i><b>7.9.1</b> Part 1: Explore annual versus monthly detection rates</a></li>
-<li class="chapter" data-level="7.9.2" data-path="exercise-detection-rates-for-wastewater-surveillance.html"><a href="exercise-detection-rates-for-wastewater-surveillance.html#part-2-compare-two-respiratory-seasons"><i class="fa fa-check"></i><b>7.9.2</b> Part 2: Compare two respiratory seasons</a></li>
+<li class="chapter" data-level="7.9.1" data-path="exercise-detection-rates-for-wastewater-surveillance.html"><a href="exercise-detection-rates-for-wastewater-surveillance.html#part-1-compare-two-respiratory-seasons"><i class="fa fa-check"></i><b>7.9.1</b> Part 1: Compare two respiratory seasons</a></li>
+<li class="chapter" data-level="7.9.2" data-path="exercise-detection-rates-for-wastewater-surveillance.html"><a href="exercise-detection-rates-for-wastewater-surveillance.html#part-2-compare-variance-in-detection-rate"><i class="fa fa-check"></i><b>7.9.2</b> Part 2: Compare variance in detection rate</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="8" data-path="resources-and-links.html"><a href="resources-and-links.html"><i class="fa fa-check"></i><b>8</b> Resources and links</a>
@@ -432,12 +432,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ##                     3rd Qu.:6.154e+06   3rd Qu.:1.536e+05                                                           
 ##                     Max.   :1.828e+09   Max.   :1.997e+09                                                           
 ##  population_total  black_alone       tract_area                      geometry   
-##  Min.   :    0    Min.   :   0.0   Min.   :2.173e+04   GEOMETRYCOLLECTION:  28  
-##  1st Qu.: 2593    1st Qu.:  61.0   1st Qu.:2.264e+05   MULTIPOLYGON      :1583  
-##  Median : 3672    Median : 211.0   Median :1.279e+06   POLYGON           :6352  
-##  Mean   : 3803    Mean   : 587.3   Mean   :2.143e+07   epsg:4269         :   0  
-##  3rd Qu.: 4824    3rd Qu.: 734.5   3rd Qu.:6.574e+06   +proj=long...     :   0  
-##  Max.   :17222    Max.   :7935.0   Max.   :1.997e+09</code></pre>
+##  Min.   :    0    Min.   :   0.0   Min.   :2.169e+04   GEOMETRYCOLLECTION:  28  
+##  1st Qu.: 2593    1st Qu.:  61.0   1st Qu.:2.261e+05   MULTIPOLYGON      :1583  
+##  Median : 3672    Median : 211.0   Median :1.277e+06   POLYGON           :6352  
+##  Mean   : 3803    Mean   : 587.3   Mean   :2.140e+07   epsg:4269         :   0  
+##  3rd Qu.: 4824    3rd Qu.: 734.5   3rd Qu.:6.565e+06   +proj=long...     :   0  
+##  Max.   :17222    Max.   :7935.0   Max.   :1.993e+09</code></pre>
 <p>Our spatial data are now combined into one spatial data object.</p>
 <div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="adding-census-data-to-wastewater-based-epidemiology.html#cb37-1" tabindex="-1"></a><span class="co"># calculate a new area for each sliver</span></span>
 <span id="cb37-2"><a href="adding-census-data-to-wastewater-based-epidemiology.html#cb37-2" tabindex="-1"></a>intersection<span class="sc">$</span>sliver_area <span class="ot">&lt;-</span> <span class="fu">st_area</span>(intersection)</span>
@@ -446,7 +446,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb37-5"><a href="adding-census-data-to-wastewater-based-epidemiology.html#cb37-5" tabindex="-1"></a>intersection<span class="sc">$</span>prop_area <span class="ot">&lt;-</span> intersection<span class="sc">$</span>sliver_area <span class="sc">/</span> intersection<span class="sc">$</span>tract_area</span>
 <span id="cb37-6"><a href="adding-census-data-to-wastewater-based-epidemiology.html#cb37-6" tabindex="-1"></a><span class="fu">summary</span>(intersection<span class="sc">$</span>prop_area)</span></code></pre></div>
 <pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-## 0.00000 0.06105 0.88286 0.60899 1.00000 1.00000</code></pre>
+## 0.00000 0.06113 0.88439 0.60984 1.00122 1.00216</code></pre>
 <div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="adding-census-data-to-wastewater-based-epidemiology.html#cb39-1" tabindex="-1"></a><span class="co"># You will notice some areas are slightly over 1 representing a rounding error. Let&#39;s make those all 1 to avoid assignment issues</span></span>
 <span id="cb39-2"><a href="adding-census-data-to-wastewater-based-epidemiology.html#cb39-2" tabindex="-1"></a></span>
 <span id="cb39-3"><a href="adding-census-data-to-wastewater-based-epidemiology.html#cb39-3" tabindex="-1"></a><span class="co"># drop units</span></span>
@@ -457,7 +457,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb39-8"><a href="adding-census-data-to-wastewater-based-epidemiology.html#cb39-8" tabindex="-1"></a>                                 )</span>
 <span id="cb39-9"><a href="adding-census-data-to-wastewater-based-epidemiology.html#cb39-9" tabindex="-1"></a><span class="fu">summary</span>(intersection<span class="sc">$</span>prop_area)</span></code></pre></div>
 <pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-## 0.00000 0.06105 0.88286 0.60899 1.00000 1.00000</code></pre>
+## 0.00000 0.06113 0.88439 0.60930 1.00000 1.00000</code></pre>
 <div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="adding-census-data-to-wastewater-based-epidemiology.html#cb41-1" tabindex="-1"></a><span class="co"># multiply the proportional area by the totals for black or African American and total population to get proportional values</span></span>
 <span id="cb41-2"><a href="adding-census-data-to-wastewater-based-epidemiology.html#cb41-2" tabindex="-1"></a>intersection<span class="sc">$</span>prop_black <span class="ot">&lt;-</span> intersection<span class="sc">$</span>prop_area <span class="sc">*</span> intersection<span class="sc">$</span>black_alone</span>
 <span id="cb41-3"><a href="adding-census-data-to-wastewater-based-epidemiology.html#cb41-3" tabindex="-1"></a>intersection<span class="sc">$</span>prop_population <span class="ot">&lt;-</span> </span>
@@ -482,11 +482,11 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ##                                                                                                                   
 ##  sum_black_alone     sum_total_population               geometry  
 ##  Min.   :0.000e+00   Min.   :1.900e-01    GEOMETRYCOLLECTION:  3  
-##  1st Qu.:7.420e-01   1st Qu.:6.650e+01    MULTIPOLYGON      :159  
-##  Median :1.289e+01   Median :5.946e+02    POLYGON           :512  
-##  Mean   :4.930e+03   Mean   :2.720e+04    epsg:4269         :  0  
-##  3rd Qu.:3.805e+02   3rd Qu.:7.345e+03    +proj=long...     :  0  
-##  Max.   :3.074e+05   Max.   :1.154e+06</code></pre>
+##  1st Qu.:7.430e-01   1st Qu.:6.660e+01    MULTIPOLYGON      :159  
+##  Median :1.291e+01   Median :5.956e+02    POLYGON           :512  
+##  Mean   :4.932e+03   Mean   :2.721e+04    epsg:4269         :  0  
+##  3rd Qu.:3.811e+02   3rd Qu.:7.357e+03    +proj=long...     :  0  
+##  Max.   :3.075e+05   Max.   :1.155e+06</code></pre>
 <p>We have estimated totals, which can be useful, but often, percentage of the population is more informative for analyses. We can get an estimated proportion of the population by dividing the total black alone variable by the total population value.Also, you will notice that the values are no longer integers, meaning that there are estimates for total number of people that include decimals. These can be rounded to the nearest whole number to return the data back to integers.</p>
 <div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="adding-census-data-to-wastewater-based-epidemiology.html#cb43-1" tabindex="-1"></a><span class="co"># calculate the proportion</span></span>
 <span id="cb43-2"><a href="adding-census-data-to-wastewater-based-epidemiology.html#cb43-2" tabindex="-1"></a>intersection_final<span class="sc">$</span>prop_black <span class="ot">&lt;-</span> </span>
@@ -564,6 +564,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 
 </div>
 </div>
+<script src="toggle.js"></script>
             </section>
 
           </div>

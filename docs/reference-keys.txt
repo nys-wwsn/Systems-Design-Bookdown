@@ -65,8 +65,8 @@ plot-the-relationship-between-detection-rate-and-site-population
 detection-rates-by-county-versus-site
 compute-site-level-trends
 practice-questions
-part-1-explore-annual-versus-monthly-detection-rates
-part-2-compare-two-respiratory-seasons
+part-1-compare-two-respiratory-seasons
+part-2-compare-variance-in-detection-rate
 resources-and-links
 training-videos
 data
