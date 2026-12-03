@@ -55,7 +55,7 @@ ww$concentration <-  as.numeric(gsub(",", "", as.character(ww$pcr_target_avg_con
 # date
 ww$date <- mdy(ww$sample_collect_date)
 
-# add a variable for week using sunday as the week beginning
+# add a variable for week using Sunday as the week beginning
 ww$week <- floor_date(ww$date, unit = "weeks", week_start = 7)
 
 ```
@@ -135,7 +135,7 @@ ggplot(data = ww_23_24_avg,
   geom_smooth(method = "lm") +
   stat_cor(method = "spearman")+
   theme_minimal()+
-  labs(x = "log(population)",
+  labs(x = "log(population served)",
        y = "Detection rate (%)",
        title = "Average weekly detection rate of SARS-CoV-2 across sampling sites")
 
@@ -155,7 +155,7 @@ ggplot(data = ww_23_24_avg,
   geom_smooth(method = "lm") +
   stat_cor(method = "spearman")+
   theme_minimal()+
-  labs(x = "log(population)",
+  labs(x = "log(population served)",
        y = "Detection rate (%)",
        title = "Average weekly detection rate of SARS-CoV-2 across sampling sites and labs")+
   facet_wrap(~lab_id, scales = "free")
@@ -237,27 +237,136 @@ ggplot(data = onondaga_site_23_24,
 
 ## Practice questions
 
-### Part 1: Explore annual versus monthly detection rates
+### Part 1: Compare two respiratory seasons
 
-Compute the annual detection rate per site for the 2023-2024 respiratory season and the monthly detection rate per site. 
+Compute the monthly detection rate for Erie County, NY for the 2023-2024 and 2024-2025 respiratory seasons. Plot them on the same graph with one line for each season and a different color for each season. 
 
-How do these detection rates compare? 
+1. How do the two seasons compare regarding detection rate? Are there any similar patterns between the two seasons?
 
-Does detection rate for SARS-CoV-2 change between months across sites?
+2. Which month(s) had the highest detection rate?
 
-Is the same relationship observed for detection rates and populations?
+3. Which month(s) had the lowest detection rate?
 
-### Part 2: Compare two respiratory seasons
+::: {.toggle}
+```{r}
 
-Compute the monthly detection rate for Albany County, NY for the 2023-2024 and 2024 to 2025 respiratory seasons. Plot them on the same graph with one line and a different color for each. 
+# Part 1 answer
 
-How do the two seasons compare regarding detection rate?
+# Monthly detection rate 2023-2024
+erie_23_24 <- ww %>%
+  filter(date >= as.Date("2023-10-01") & date <= as.Date("2024-05-31")) %>%
+  filter(county == "Erie") %>%
+  group_by(county, month = floor_date(date, unit = "month")) %>%
+  summarize(
+    number_samples    = sum(!is.na(detected)),
+    number_detections = sum(detected == "Detected")
+  ) %>%
+  ungroup()
 
-Are there any similar patterns between the two seasons?
+# calculate monthly detection rate
+erie_23_24$detection_rate <- 
+  erie_23_24$number_detections / erie_23_24$number_samples
 
-Compare the sampling sites within Albany County, NY for the same two seasons. 
+# Monthly detection rate 2024-2025
+erie_24_25 <- ww %>%
+  filter(date >= as.Date("2024-10-01") & date <= as.Date("2025-05-31")) %>%
+  filter(county == "Erie") %>%
+  group_by(county, month = floor_date(date, unit = "month")) %>%
+  summarize(
+    number_samples    = sum(!is.na(detected)),
+    number_detections = sum(detected == "Detected")
+  ) %>%
+  ungroup()
 
-Are there any sites that have higher or lower detection rates? 
+# calculate monthly detection rate
+erie_24_25$detection_rate <- 
+  erie_24_25$number_detections / erie_24_25$number_samples
 
-What is the variation between sites and within a single sampling site?
+# combine into one dataframe with season as a grouping variable
+erie_month_data <- bind_rows(erie_23_24, erie_24_25) %>%
+  mutate(season = ifelse(
+    month >= as.Date("2023-10-01") & month <= as.Date("2024-05-31"),
+    "2023-2024",
+    "2024-2025"
+  ),
+  # Add month name
+  # month name, ordered Oct -> May so the x axis follows the season
+    month_name = factor(
+      format(month, "%b"),
+      levels = c("Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May")
+    )
+  )
 
+# one plot for both of the seasons
+ggplot(data = erie_month_data,
+       aes(x = month_name,
+           y = detection_rate * 100,
+           color = season,
+           group = season))+
+  geom_point()+
+  geom_line() +
+  theme_minimal()+
+  labs(x = "Month",
+       y = "Detection rate (%)",
+       title = "Monthly detection rate of SARS-CoV-2 across all sampling sites in\nErie County",
+       color = "Season")
+
+```
+
+1. The 2023-2024 season had higher detection rates than 2024-2025. November 2023 to February 2024 having 100% detection rate each month. 
+
+There was a decline in March 2024. 2024-2025 season had lower detection rates, and more variation. While there was a substantial decline in March 2025, similar to March 2024, the detection rate increased from March 2025 to May 2025
+
+2. The highest detection rates in 2023-2024 were between November and February. The highest detection rate for2024-2025 was January
+
+3. The lowest detection rate in 2023-2024 was in May. The lowest detection rate in 2024-2025 was in March
+
+:::
+
+### Part 2: Compare variance in detection rate
+
+For all sites, estimate the weekly detection rate per sampling site for 2024-2025. Then compute the variance of the detection rate. Make a scatterplot of population served per site v. variance and calculate the Spearman correlation coefficient. Is there any relationship between the two variables?
+
+::: {.toggle}
+```{r}
+# 2024-2025 season, weekly values for each sampling site
+# Note we are grouping by site id, site name, week, population, and lab identifier
+ww_24_25 <- ww %>%
+  filter(date >= as.Date("2024-10-01") & date <= as.Date("2025-05-31")) %>%
+  group_by(epaid, wwtp_name, week, population_served, lab_id) %>%
+  summarize(
+    number_samples    = sum(!is.na(detected)),
+    number_detections = sum(detected == "Detected")
+  ) %>%
+  ungroup()
+
+# compute detection rate
+ww_24_25$detection_rate <- ww_24_25$number_detections / ww_24_25$number_samples
+
+# Variance per site
+ww_24_25_variance <- ww_24_25 %>%
+  group_by(epaid, wwtp_name, population_served, lab_id) %>%
+  summarize(
+    variance_detection_rate = var(detection_rate, na.rm = TRUE)
+  ) %>%
+  ungroup()
+
+# The populations are a skewed distribution, so log transform
+ggplot(data = ww_24_25_variance,
+       aes(x = log(population_served),
+           y = variance_detection_rate))+
+  geom_point()+
+  geom_smooth(method = "lm") +
+  stat_cor(method = "spearman")+
+  theme_minimal()+
+  labs(x = "log(population served)",
+       y = "Variance",
+       title = "Variance across weekly detection rate of SARS-CoV-2\nsampling sites")
+
+
+```
+
+
+Part 2 answer
+Larger sampling sites have generally lower variance in their detection rate. The relationship is statistically significant with a Spearman Rho of -0.17 and p value of 0.024.
+:::
